@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFCON 2025 AI Predictor | Professional Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-gray-900 text-gray-100">
+    <!-- Navigation -->
+    <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-trophy text-primary text-2xl"></i>
+                    <span class="text-xl font-bold text-white hidden sm:block">AFCON 2025 AI Predictor</span>
+                    <span class="text-xl font-bold text-white sm:hidden">AFCON 2025</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-1">
+                    <a href="#overview" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-primary hover:text-white text-gray-300" data-section="overview">
+                        <i class="fas fa-trophy"></i> <span class="hidden lg:inline">Overview</span>
+                    </a>
+                    <a href="#teams" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-primary hover:text-white text-gray-300" data-section="teams">
+                        <i class="fas fa-users"></i> <span class="hidden lg:inline">Teams</span>
+                    </a>
+                    <a href="#predictor" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-primary hover:text-white text-gray-300" data-section="predictor">
+                        <i class="fas fa-brain"></i> <span class="hidden lg:inline">Predictor</span>
+                    </a>
+                    <a href="#afcon2025" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-primary hover:text-white text-gray-300" data-section="afcon2025">
+                        <i class="fas fa-star"></i> <span class="hidden lg:inline">AFCON 2025</span>
+                    </a>
+                    <a href="#other" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-primary hover:text-white text-gray-300" data-section="other">
+                        <i class="fas fa-globe"></i> <span class="hidden lg:inline">Other</span>
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" type="button" class="text-gray-300 hover:text-white focus:outline-none focus:text-white">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#overview" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-600" data-section="overview">
+                    <i class="fas fa-trophy"></i> AFCON Overview
+                </a>
+                <a href="#teams" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-600" data-section="teams">
+                    <i class="fas fa-users"></i> AFCON Teams
+                </a>
+                <a href="#predictor" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-600" data-section="predictor">
+                    <i class="fas fa-brain"></i> Match Predictor
+                </a>
+                <a href="#afcon2025" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-600" data-section="afcon2025">
+                    <i class="fas fa-star"></i> AFCON 2025
+                </a>
+                <a href="#other" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-600" data-section="other">
+                    <i class="fas fa-globe"></i> Other Tournaments
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Header -->
+        <header class="mb-6 sm:mb-8 text-center">
+            <h1 class="text-3xl sm:text-4xl font-bold text-white mb-2 flex items-center justify-center space-x-3">
+                <i class="fas fa-trophy text-primary"></i> 
+                <span>Africa Cup of Nations</span>
+            </h1>
+                <p>AI-Powered AFCON Match Prediction & Historical Analytics Platform</p>
+            </header>
+
+            <!-- Overview Section -->
+            <section id="overview-section" class="section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-trophy"></i> AFCON Statistics & Performance</h2>
+                    <p>Historical data from Africa Cup of Nations tournaments (2000-2025)</p>
+                </div>
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="total-matches">-</div>
+                            <div class="stat-label">AFCON Matches</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="total-teams">-</div>
+                            <div class="stat-label">AFCON Teams</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="total-goals">-</div>
+                            <div class="stat-label">AFCON Goals</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="avg-goals">-</div>
+                            <div class="stat-label">Avg Goals/Match (AFCON)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-line"></i> AFCON Goals Timeline</h3>
+                        <div class="chart-container">
+                            <canvas id="goalsChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3><i class="fas fa-trophy"></i> AFCON Top Performers</h3>
+                        <div class="chart-container">
+                            <canvas id="topTeamsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Win Rate Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="winRateChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3><i class="fas fa-balance-scale"></i> Goals Comparison</h3>
+                        <div class="chart-container">
+                            <canvas id="goalsComparisonChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-line"></i> Team Form Trend</h3>
+                        <div class="chart-container">
+                            <canvas id="formTrendChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3><i class="fas fa-trophy"></i> Tournament Success</h3>
+                        <div class="chart-container">
+                            <canvas id="tournamentSuccessChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3><i class="fas fa-crosshairs"></i> Attack vs Defense</h3>
+                        <div class="chart-container">
+                            <canvas id="attackDefenseChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Matches -->
+                <div class="data-card">
+                    <h3><i class="fas fa-history"></i> Recent AFCON Matches</h3>
+                    <div class="matches-container" id="recent-matches">
+                        <div class="loading">Loading matches...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teams Section -->
+            <section id="teams-section" class="section">
+                <div class="data-card">
+                    <h3><i class="fas fa-users"></i> AFCON Team Statistics & Performance</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Comprehensive statistics based on AFCON tournament performances
+                    </p>
+                    <div class="table-container">
+                        <table class="data-table" id="teams-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Team</th>
+                                    <th>Matches</th>
+                                    <th>W</th>
+                                    <th>D</th>
+                                    <th>L</th>
+                                    <th>GF</th>
+                                    <th>GA</th>
+                                    <th>GD</th>
+                                    <th>Pts</th>
+                                    <th>Win %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teams-tbody">
+                                <tr>
+                                    <td colspan="11" class="loading">Loading teams...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Predictor Section -->
+            <section id="predictor-section" class="section">
+                <div class="data-card">
+                    <h3><i class="fas fa-brain"></i> AI Match Predictor</h3>
+                    <div class="predictor-container">
+                        <div class="predictor-form">
+                            <div class="form-group">
+                                <label><i class="fas fa-home"></i> Home Team</label>
+                                <select id="home-team-select" class="form-control">
+                                    <option value="">Select Home Team</option>
+                                </select>
+                            </div>
+                            
+                            <div class="vs-divider">
+                                <span>VS</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-plane"></i> Away Team</label>
+                                <select id="away-team-select" class="form-control">
+                                    <option value="">Select Away Team</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button id="predict-btn" class="btn-predict">
+                            <i class="fas fa-magic"></i> Predict Match
+                        </button>
+                        
+                        <div id="prediction-result" class="prediction-result" style="display: none;">
+                            <div class="prediction-header">
+                                <h4>Prediction Result</h4>
+                                <div class="confidence-badge" id="confidence-badge">-</div>
+                            </div>
+                            
+                            <div class="prediction-content">
+                                <div class="prediction-main" id="prediction-text">-</div>
+                                
+                                <div class="probabilities-grid">
+                                    <div class="probability-item">
+                                        <div class="prob-label">Home Win</div>
+                                        <div class="prob-bar">
+                                            <div class="prob-fill home" id="home-prob-bar" style="width: 0%"></div>
+                                        </div>
+                                        <div class="prob-value" id="home-prob-value">0%</div>
+                                    </div>
+                                    
+                                    <div class="probability-item">
+                                        <div class="prob-label">Draw</div>
+                                        <div class="prob-bar">
+                                            <div class="prob-fill draw" id="draw-prob-bar" style="width: 0%"></div>
+                                        </div>
+                                        <div class="prob-value" id="draw-prob-value">0%</div>
+                                    </div>
+                                    
+                                    <div class="probability-item">
+                                        <div class="prob-label">Away Win</div>
+                                        <div class="prob-bar">
+                                            <div class="prob-fill away" id="away-prob-bar" style="width: 0%"></div>
+                                        </div>
+                                        <div class="prob-value" id="away-prob-value">0%</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="h2h-info" id="h2h-info">
+                                    <h5>Head-to-Head Record</h5>
+                                    <div class="h2h-stats" id="h2h-stats">-</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AFCON 2025 Section -->
+            <section id="afcon2025-section" class="section">
+                <div class="data-card">
+                    <h3><i class="fas fa-trophy"></i> AFCON 2025 Tournament Predictions</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                        AI-powered predictions for the upcoming Africa Cup of Nations 2025 tournament in Morocco
+                    </p>
+                    
+                    <div class="afcon-predictions">
+                        <div class="prediction-card tournament-card">
+                            <h4><i class="fas fa-crown"></i> Tournament Favorites</h4>
+                            <div class="favorites-list" id="tournament-favorites">
+                                <div class="loading">Loading predictions...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="prediction-card">
+                            <h4><i class="fas fa-star"></i> Dark Horses</h4>
+                            <div class="dark-horses-list" id="dark-horses">
+                                <div class="loading">Loading predictions...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="prediction-card">
+                            <h4><i class="fas fa-chart-line"></i> Top Scorer Candidates</h4>
+                            <div class="scorers-list" id="top-scorers">
+                                <div class="loading">Loading predictions...</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="knockout-predictor">
+                        <h4><i class="fas fa-sitemap"></i> Knockout Stage Simulator</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                            Select potential matchups to predict knockout stage results
+                        </p>
+                        <div class="knockout-grid">
+                            <div class="knockout-round">
+                                <h5>Round of 16</h5>
+                                <div id="round-16">Coming soon...</div>
+                            </div>
+                            <div class="knockout-round">
+                                <h5>Quarter-Finals</h5>
+                                <div id="quarter-finals">TBD</div>
+                            </div>
+                            <div class="knockout-round">
+                                <h5>Semi-Finals</h5>
+                                <div id="semi-finals">TBD</div>
+                            </div>
+                            <div class="knockout-round">
+                                <h5>Final</h5>
+                                <div id="final">TBD</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Other Tournaments Section -->
+            <section id="other-section" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-globe"></i> Other Tournaments Statistics</h2>
+                    <p>Non-AFCON matches including World Cup qualifiers, friendlies, and other competitions</p>
+                </div>
+                
+                <!-- Stats Cards for Other Tournaments -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="other-total-matches">-</div>
+                            <div class="stat-label">Total Matches</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="other-total-goals">-</div>
+                            <div class="stat-label">Total Goals</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="other-avg-goals">-</div>
+                            <div class="stat-label">Avg Goals/Match</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tournament Types -->
+                <div class="data-card">
+                    <h3><i class="fas fa-list"></i> Tournament Breakdown</h3>
+                    <div class="table-container">
+                        <table class="data-table" id="other-tournaments-table">
+                            <thead>
+                                <tr>
+                                    <th>Tournament</th>
+                                    <th>Matches</th>
+                                    <th>Goals</th>
+                                    <th>Avg Goals</th>
+                                </tr>
+                            </thead>
+                            <tbody id="other-tournaments-tbody">
+                                <tr>
+                                    <td colspan="4" class="loading">Loading tournament data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recent Other Matches -->
+                <div class="data-card">
+                    <h3><i class="fas fa-history"></i> Recent Non-AFCON Matches</h3>
+                    <div class="matches-container" id="other-recent-matches">
+                        <div class="loading">Loading matches...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rankings Section -->
+            <section id="rankings-section" class="section">
+                <div class="data-card">
+                    <h3><i class="fas fa-medal"></i> FIFA Rankings & Market Values</h3>
+                    <div class="rankings-container">
+                        <div class="rankings-col">
+                            <h4>FIFA Rankings</h4>
+                            <div class="table-container">
+                                <table class="data-table" id="fifa-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Rank</th>
+                                            <th>Team</th>
+                                            <th>Points</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="fifa-tbody">
+                                        <tr>
+                                            <td colspan="3" class="loading">Loading rankings...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="rankings-col">
+                            <h4>Market Values</h4>
+                            <div class="table-container">
+                                <table class="data-table" id="market-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Rank</th>
+                                            <th>Team</th>
+                                            <th>Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="market-tbody">
+                                        <tr>
+                                            <td colspan="3" class="loading">Loading values...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">&copy; 2025 AFCON AI Predictor. Powered by Machine Learning & Advanced Analytics.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <script>
+        // Hamburger menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+        
+        // Close mobile menu when clicking a link
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuButton.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+        
+        // Update active state for mobile links
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                document.querySelectorAll('.mobile-nav-link').forEach(l => l.classList.remove('bg-gray-600', 'text-white'));
+                this.classList.add('bg-gray-600', 'text-white');
+            });
+        });
+    </script>
+</body>
+</html>
